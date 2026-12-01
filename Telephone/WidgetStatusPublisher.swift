@@ -1,8 +1,24 @@
-//  Publishes SIP registration state to the status widget. GPL-3.0, like Telephone.
+//
+//  WidgetStatusPublisher.swift
+//  Telephone
+//
+//  Copyright © 2026 Telephone status widget contributors
+//
+//  Telephone is free software: you can redistribute it and/or modify
+//  it under the terms of the GNU General Public License as published by
+//  the Free Software Foundation, either version 3 of the License, or
+//  (at your option) any later version.
+//
+//  Telephone is distributed in the hope that it will be useful,
+//  but WITHOUT ANY WARRANTY; without even the implied warranty of
+//  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+//  GNU General Public License for more details.
+//
 
 import AppKit
 import WidgetKit
 
+/// Publishes the registration state of each account to the status widget.
 @MainActor
 @objc final class WidgetStatusPublisher: NSObject {
     @objc static let shared = WidgetStatusPublisher()
@@ -16,19 +32,15 @@ import WidgetKit
         )
     }
 
+    /// - Parameter state: A raw value of `RegistrationStatus.State`.
     @objc func publish(identifier: String, name: String, state: Int) {
         guard let state = RegistrationStatus.State(rawValue: state) else { return }
-        let account = RegistrationStatus.Account(id: identifier, name: name, state: state)
-        if let index = status.accounts.firstIndex(where: { $0.id == identifier }) {
-            status.accounts[index] = account
-        } else {
-            status.accounts.append(account)
-        }
+        status.update(RegistrationStatus.Account(id: identifier, name: name, state: state))
         commit()
     }
 
     @objc func remove(identifier: String) {
-        status.accounts.removeAll { $0.id == identifier }
+        status.removeAccount(id: identifier)
         commit()
     }
 

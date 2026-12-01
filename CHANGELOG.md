@@ -1,5 +1,12 @@
 # Changelog
 
+## Status widget fork
+- Desktop widget showing the SIP registration state of each account.
+- Widget localized in English, German, Russian and Brazilian Portuguese.
+- Script that downloads, verifies and builds Opus, LibreSSL and PJSIP.
+- Bundle identifier dev.local.TelephoneStatus, so the app runs beside
+  the App Store build.
+
 ## 1.7
 - Minimum deployment target 15.6.
 - Swift 6.

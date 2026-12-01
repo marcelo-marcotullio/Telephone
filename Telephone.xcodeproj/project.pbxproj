@@ -605,6 +605,9 @@
 		EE57A7050000000000000003 /* StatusWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = EE57A7050000000000000012; };
 		EE57A7050000000000000004 /* WidgetStatusPublisher.swift in Sources */ = {isa = PBXBuildFile; fileRef = EE57A7050000000000000013; };
 		EE57A7050000000000000005 /* StatusWidget.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = EE57A7050000000000000014; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		EE57A7050000000000000041 /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = EE57A7050000000000000040; };
+		EE57A7050000000000000044 /* RegistrationStatusTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = EE57A7050000000000000043; };
+		EE57A7050000000000000045 /* RegistrationStatus.swift in Sources */ = {isa = PBXBuildFile; fileRef = EE57A7050000000000000011; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -1407,6 +1410,10 @@
 		EE57A7050000000000000012 /* StatusWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = StatusWidget.swift; path = StatusWidget/StatusWidget.swift; sourceTree = SOURCE_ROOT; };
 		EE57A7050000000000000013 /* WidgetStatusPublisher.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = WidgetStatusPublisher.swift; path = Telephone/WidgetStatusPublisher.swift; sourceTree = SOURCE_ROOT; };
 		EE57A7050000000000000014 /* StatusWidget.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = StatusWidget.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		EE57A7050000000000000040 /* Localizable.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; name = Localizable.xcstrings; path = StatusWidget/Localizable.xcstrings; sourceTree = SOURCE_ROOT; };
+		EE57A7050000000000000043 /* RegistrationStatusTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = RegistrationStatusTests.swift; path = Telephone/RegistrationStatusTests.swift; sourceTree = SOURCE_ROOT; };
+		EE57A7050000000000000047 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; name = Info.plist; path = StatusWidget/Info.plist; sourceTree = SOURCE_ROOT; };
+		EE57A7050000000000000048 /* StatusWidget.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; name = StatusWidget.entitlements; path = StatusWidget/StatusWidget.entitlements; sourceTree = SOURCE_ROOT; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -1566,6 +1573,7 @@
 				AA9D08041BFF7E6F0000F618 /* Domain */,
 				AA9D08101BFF7E6F0000F618 /* DomainTests */,
 				AAC4FF821C0214120060B186 /* DomainTestDoubles */,
+				EE57A7050000000000000046 /* StatusWidget */,
 				19C28FACFE9D520D11CA2CBB /* Products */,
 			);
 			name = Telephone;
@@ -2718,6 +2726,20 @@
 			name = "SIP User Agent";
 			sourceTree = "<group>";
 		};
+		EE57A7050000000000000046 /* StatusWidget */ = {
+			isa = PBXGroup;
+			children = (
+				EE57A7050000000000000012 /* StatusWidget.swift */,
+				EE57A7050000000000000011 /* RegistrationStatus.swift */,
+				EE57A7050000000000000043 /* RegistrationStatusTests.swift */,
+				EE57A7050000000000000013 /* WidgetStatusPublisher.swift */,
+				EE57A7050000000000000040 /* Localizable.xcstrings */,
+				EE57A7050000000000000047 /* Info.plist */,
+				EE57A7050000000000000048 /* StatusWidget.entitlements */,
+			);
+			name = StatusWidget;
+			sourceTree = "<group>";
+		};
 /* End PBXGroup section */
 
 /* Begin PBXHeadersBuildPhase section */
@@ -2908,6 +2930,7 @@
 			buildConfigurationList = EE57A7050000000000000032;
 			buildPhases = (
 				EE57A7050000000000000031 /* Sources */,
+				EE57A7050000000000000042 /* Resources */,
 			);
 			buildRules = (
 			);
@@ -2986,6 +3009,7 @@
 				en,
 				de,
 				ru,
+				"pt-BR",
 				Base,
 			);
 			mainGroup = 29B97314FDCFA39411CA2CEA /* Telephone */;
@@ -3075,6 +3099,12 @@
 		AAC4FF931C0215B90060B186 /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			files = (
+			);
+		};
+		EE57A7050000000000000042 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			files = (
+				EE57A7050000000000000041 /* Localizable.xcstrings in Resources */,
 			);
 		};
 /* End PBXResourcesBuildPhase section */
@@ -3466,6 +3496,8 @@
 		AA3FAB811BBAAE630064B2C3 /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			files = (
+				EE57A7050000000000000045 /* RegistrationStatus.swift in Sources */,
+				EE57A7050000000000000044 /* RegistrationStatusTests.swift in Sources */,
 				AAC0FFBF1BE38B3800A5C7E5 /* AKSIPUserAgentEventSource.swift in Sources */,
 				8A68C9521FFE6A8C005125AF /* ApplicationDataLocationsFake.swift in Sources */,
 				8AD2C5EA1EADFF32005EED3E /* ArrayDifferenceTests.swift in Sources */,

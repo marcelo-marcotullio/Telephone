@@ -3,6 +3,9 @@ calls over the Internet or your company network. If your phone line
 supports SIP protocol, you can use it on your Mac instead of a
 physical phone anywhere you have a decent network connection.
 
+This is a fork of [64characters/Telephone](https://github.com/64characters/Telephone) that adds a desktop
+widget with the registration state of each account. See [Status widget](#status-widget-this-fork).
+
 ## Building
 
 ### Opus
@@ -72,38 +75,47 @@ Build Telephone.
 
 ## Status widget (this fork)
 
-This fork adds a small macOS desktop widget, **Ramais**, that shows the SIP registration state of each account
-(registered, connecting, unavailable, offline). It lives in `StatusWidget/`; the app publishes state changes through
-`Telephone/WidgetStatusPublisher.swift`.
+This fork adds a small macOS desktop widget that shows the SIP registration state of each account: registered,
+connecting, unavailable or offline. It is useful when the account windows are closed and you want to know that
+incoming calls will still ring. The widget is localized in English, German, Russian and Brazilian Portuguese.
 
-The widget reads the state through an App Group, so the app and the widget must be **signed with the same Apple
-team**. A free Apple ID (Personal Team) is enough; no paid developer account is needed.
+The widget lives in `StatusWidget/`. The app publishes state changes from `Telephone/WidgetStatusPublisher.swift`
+through an App Group, so the app and the widget must be **signed with the same Apple team**. A free Apple ID
+(Personal Team) is enough.
+
+### Requirements
+
+- macOS 15.6 or later, and Xcode.
+- An Apple ID added at Xcode > Settings > Apple Accounts, with an Apple Development certificate (select the team,
+  then Manage Certificates > + > Apple Development).
 
 ### Build and install
 
-1. Install Xcode (macOS 15.6 or later) and sign in at Xcode > Settings > Apple Accounts. Select your team and use
-   Manage Certificates > + > Apple Development to create a certificate.
-2. Build Opus, LibreSSL and PJSIP as described in [Building](#building). Run `make lib` for PJSIP and do not run
-   `make dep`; it fails with the universal `-arch` flags.
-3. Find your team ID and build:
+1. Build the libraries. This downloads Opus, LibreSSL and PJSIP, checks their SHA-256 and installs them in
+   `ThirdParty/`, following the steps in [Building](#building):
+
+        $ scripts/build-dependencies.sh
+
+2. Build the app, signed with your team:
 
         $ TEAM=$(security find-certificate -c 'Apple Development' -p | openssl x509 -noout -subject -nameopt multiline | awk '/organizationalUnitName/{print $NF}')
         $ xcodebuild -project Telephone.xcodeproj -scheme Telephone -configuration Release \
             -derivedDataPath build CODE_SIGN_IDENTITY="Apple Development" CODE_SIGN_STYLE=Manual DEVELOPMENT_TEAM=$TEAM build
 
-4. Copy `build/Build/Products/Release/Telephone.app` to `~/Applications` and open it.
-5. Right-click the desktop > Edit Widgets > **Ramais**, and add the small widget.
+3. Copy `build/Build/Products/Release/Telephone.app` to `~/Applications` and open it.
+4. Right-click the desktop, choose Edit Widgets, and add **Telephone Accounts**.
 
 ### Things to know
 
-- The bundle identifier is `dev.local.TelephoneStatus`, so it runs beside the App Store build with its own settings.
-  Add your accounts again, or copy them from the old preferences. Passwords stay in the macOS keychain, which asks
-  for permission on first access.
-- Do not run both apps at once; the accounts would register twice.
-- It is not updated by the App Store. Pull and rebuild to update, and review the age of the bundled library versions.
-- If the widget shows "Abra o Telephone", the signing team differs between app and widget, or the app has not started.
+- The bundle identifier is `dev.local.TelephoneStatus`, so the app runs beside the App Store build with its own
+  settings. Add your accounts again. Passwords stay in the macOS keychain, which asks for permission on first access.
+- Do not run both apps at once, or the accounts register twice.
+- The App Store does not update this build. Pull and rebuild to update. The pinned library versions are the ones
+  upstream uses and are old; review them before relying on this build.
+- If the widget says "Open Telephone" while the app is running, the app and the widget were signed by different teams.
+- If the app is force-quit or crashes, the widget keeps the last state until the app starts again.
 
 ## Contribution
 
-For the legal reasons, pull requests are not accepted. Please feel
-free to share your thoughts and ideas by commenting on the issues.
+Upstream does not accept pull requests for legal reasons. Issues and
+pull requests about the status widget are welcome in this fork.

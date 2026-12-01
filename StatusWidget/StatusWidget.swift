@@ -1,4 +1,19 @@
-//  Small widget showing the registration state of each SIP account. GPL-3.0, like Telephone.
+//
+//  StatusWidget.swift
+//  StatusWidget
+//
+//  Copyright © 2026 Telephone status widget contributors
+//
+//  Telephone is free software: you can redistribute it and/or modify
+//  it under the terms of the GNU General Public License as published by
+//  the Free Software Foundation, either version 3 of the License, or
+//  (at your option) any later version.
+//
+//  Telephone is distributed in the hope that it will be useful,
+//  but WITHOUT ANY WARRANTY; without even the implied warranty of
+//  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+//  GNU General Public License for more details.
+//
 
 import SwiftUI
 import WidgetKit
@@ -17,6 +32,7 @@ struct StatusProvider: TimelineProvider {
         completion(StatusEntry(date: Date(), status: .load()))
     }
 
+    // The app reloads the timeline on every state change. The periodic refresh is only a fallback.
     func getTimeline(in context: Context, completion: @escaping (Timeline<StatusEntry>) -> Void) {
         let entry = StatusEntry(date: Date(), status: .load())
         completion(Timeline(entries: [entry], policy: .after(Date().addingTimeInterval(15 * 60))))
@@ -28,24 +44,25 @@ struct StatusView: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {
-            Text("Ramais").font(.headline)
+            Text("Accounts").font(.headline)
             if status.accounts.isEmpty {
-                Text("Abra o Telephone").font(.caption).foregroundStyle(.secondary)
+                Text("Open Telephone").font(.caption).foregroundStyle(.secondary)
             }
             ForEach(status.accounts.prefix(4)) { account in
                 HStack(spacing: 6) {
                     Image(systemName: symbol(account.state))
                         .foregroundStyle(color(account.state))
                         .widgetAccentable()
-                    Text(account.name).font(.caption).lineLimit(1).truncationMode(.middle)
+                    Text(verbatim: account.name).font(.caption).lineLimit(1).truncationMode(.middle)
                 }
             }
             Spacer(minLength: 0)
-            Group {
+            HStack(spacing: 3) {
                 if status.isAppRunning {
-                    Text("Atualizado \(status.updated, style: .time)")
+                    Text("Updated")
+                    Text(status.updated, style: .time)
                 } else {
-                    Text("Telephone fechado")
+                    Text("Telephone is not running")
                 }
             }
             .font(.caption2)
@@ -82,8 +99,8 @@ struct StatusWidget: Widget {
         StaticConfiguration(kind: "RegistrationStatus", provider: StatusProvider()) { entry in
             StatusView(status: entry.status).containerBackground(.background, for: .widget)
         }
-        .configurationDisplayName("Ramais do Telephone")
-        .description("Mostra o registro SIP de cada conta.")
+        .configurationDisplayName("Telephone Accounts")
+        .description("Shows the SIP registration state of each account.")
         .supportedFamilies([.systemSmall])
     }
 }
