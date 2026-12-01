@@ -65,6 +65,12 @@ static NSString * const kRussian = @"ru";
 
 - (void)setEnabled:(BOOL)flag {
     _enabled = flag;
+
+    if (flag) {
+        [self publishWidgetState:0];
+    } else {
+        [WidgetStatusPublisher.shared removeWithIdentifier:self.account.uuid];
+    }
     
     NSNotificationCenter *notificationCenter = [NSNotificationCenter defaultCenter];
     
@@ -465,18 +471,26 @@ static NSString * const kRussian = @"ru";
 
 - (void)showAvailableState {
     [self.windowController showAvailableState];
+    [self publishWidgetState:2];
 }
 
 - (void)showUnavailableState {
     [self.windowController showUnavailableState];
+    [self publishWidgetState:3];
 }
 
 - (void)showOfflineState {
     [self.windowController showOfflineState];
+    [self publishWidgetState:0];
 }
 
 - (void)showConnectingState {
     [self.windowController showConnectingState];
+    [self publishWidgetState:1];
+}
+
+- (void)publishWidgetState:(NSInteger)state {
+    [WidgetStatusPublisher.shared publishWithIdentifier:self.account.uuid name:self.accountDescription state:state];
 }
 
 - (void)reRegistrationTimerTick:(NSTimer *)theTimer {
