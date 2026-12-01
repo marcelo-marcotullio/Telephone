@@ -70,6 +70,39 @@ Build and install (remove `--with-opus` option if you don’t need Opus):
     
 Build Telephone.
 
+## Status widget (this fork)
+
+This fork adds a small macOS desktop widget, **Ramais**, that shows the SIP registration state of each account
+(registered, connecting, unavailable, offline). It lives in `StatusWidget/`; the app publishes state changes through
+`Telephone/WidgetStatusPublisher.swift`.
+
+The widget reads the state through an App Group, so the app and the widget must be **signed with the same Apple
+team**. A free Apple ID (Personal Team) is enough; no paid developer account is needed.
+
+### Build and install
+
+1. Install Xcode (macOS 15.6 or later) and sign in at Xcode > Settings > Apple Accounts. Select your team and use
+   Manage Certificates > + > Apple Development to create a certificate.
+2. Build Opus, LibreSSL and PJSIP as described in [Building](#building). Run `make lib` for PJSIP and do not run
+   `make dep`; it fails with the universal `-arch` flags.
+3. Find your team ID and build:
+
+        $ TEAM=$(security find-certificate -c 'Apple Development' -p | openssl x509 -noout -subject -nameopt multiline | awk '/organizationalUnitName/{print $NF}')
+        $ xcodebuild -project Telephone.xcodeproj -scheme Telephone -configuration Release \
+            -derivedDataPath build CODE_SIGN_IDENTITY="Apple Development" CODE_SIGN_STYLE=Manual DEVELOPMENT_TEAM=$TEAM build
+
+4. Copy `build/Build/Products/Release/Telephone.app` to `~/Applications` and open it.
+5. Right-click the desktop > Edit Widgets > **Ramais**, and add the small widget.
+
+### Things to know
+
+- The bundle identifier is `dev.local.TelephoneStatus`, so it runs beside the App Store build with its own settings.
+  Add your accounts again, or copy them from the old preferences. Passwords stay in the macOS keychain, which asks
+  for permission on first access.
+- Do not run both apps at once; the accounts would register twice.
+- It is not updated by the App Store. Pull and rebuild to update, and review the age of the bundled library versions.
+- If the widget shows "Abra o Telephone", the signing team differs between app and widget, or the app has not started.
+
 ## Contribution
 
 For the legal reasons, pull requests are not accepted. Please feel
